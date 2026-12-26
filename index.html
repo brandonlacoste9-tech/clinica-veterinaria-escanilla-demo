@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clínica Veterinaria Escanilla — Veterinaria en Independencia, Santiago</title>
+<meta name="description" content="Atención médico veterinaria integral para perros y gatos en Escanilla 361, Independencia. Consultas, vacunatorio, cirugías, hospitalización, peluquería y más.">
+<style>
+:root{--teal:#0e7c7b;--teal-dark:#095e5d;--teal-light:#e6f4f3;--orange:#f59e42;--ink:#1c2b2a;--muted:#5a6d6b;--bg:#fbfdfc;--card:#fff;--radius:16px}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+a{color:var(--teal);text-decoration:none}
+.topbar{background:var(--teal-dark);color:#dff3f2;font-size:.86rem;padding:.5rem 1rem;text-align:center}
+.topbar strong{color:#fff}
+header{background:#fff;border-bottom:1px solid #e3eeec;position:sticky;top:0;z-index:50}
+.nav{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:.8rem 1rem;gap:1rem}
+.logo{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.05rem;color:var(--teal-dark)}
+.logo .paw{background:var(--teal);color:#fff;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:1.25rem}
+.logo small{display:block;font-weight:600;color:var(--muted);font-size:.72rem;letter-spacing:.04em;text-transform:uppercase}
+.nav nav{display:flex;gap:1.2rem;font-weight:600;font-size:.95rem}
+.nav nav a{color:var(--ink)}
+.btn{display:inline-block;background:var(--orange);color:#fff!important;font-weight:700;padding:.65rem 1.2rem;border-radius:999px;border:none;cursor:pointer;font-size:.95rem;box-shadow:0 4px 14px rgba(245,158,66,.35)}
+.btn:hover{background:#e58d2f}
+.btn.teal{background:var(--teal);box-shadow:0 4px 14px rgba(14,124,123,.3)}
+.hero{background:linear-gradient(135deg,var(--teal-light),#fff 70%);padding:3.2rem 1rem 2.6rem}
+.hero-inner{max-width:1100px;margin:auto;display:grid;grid-template-columns:1.15fr .85fr;gap:2rem;align-items:center}
+.hero h1{font-size:2.4rem;line-height:1.15;color:var(--teal-dark);margin-bottom:.8rem}
+.hero h1 span{color:var(--orange)}
+.hero p{color:var(--muted);font-size:1.06rem;margin-bottom:1.3rem;max-width:34rem}
+.hero .cta{display:flex;gap:.8rem;flex-wrap:wrap}
+.hero-card{background:#fff;border-radius:var(--radius);box-shadow:0 12px 34px rgba(9,94,93,.13);padding:1.4rem}
+.hero-card h3{color:var(--teal-dark);margin-bottom:.7rem}
+.hero-card li{list-style:none;padding:.35rem 0;border-bottom:1px dashed #e3eeec;font-size:.95rem}
+.hero-card li:last-child{border:none}
+section{max-width:1100px;margin:auto;padding:2.6rem 1rem}
+h2{font-size:1.7rem;color:var(--teal-dark);margin-bottom:.4rem}
+.sub{color:var(--muted);margin-bottom:1.6rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+.card{background:var(--card);border:1px solid #e3eeec;border-radius:var(--radius);padding:1.25rem;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(9,94,93,.12)}
+.card .icon{font-size:1.7rem;margin-bottom:.5rem}
+.card h3{font-size:1.02rem;color:var(--teal-dark);margin-bottom:.35rem}
+.card p{font-size:.9rem;color:var(--muted)}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.info .card li{list-style:none;padding:.3rem 0;font-size:.95rem}
+footer{background:var(--teal-dark);color:#cfe9e7;padding:2rem 1rem;text-align:center;font-size:.9rem}
+footer strong{color:#fff}
+.demo-note{background:#fff7ec;border:1px solid #f3ddba;color:#7a5a22;border-radius:12px;padding:.8rem 1rem;font-size:.88rem;max-width:1100px;margin:1rem auto 0}
+/* Chat widget */
+#chat-launcher{position:fixed;right:20px;bottom:20px;z-index:1000;background:var(--teal);color:#fff;border:none;border-radius:999px;padding:.85rem 1.25rem;font-size:1rem;font-weight:700;cursor:pointer;box-shadow:0 10px 28px rgba(9,94,93,.4);display:flex;align-items:center;gap:.5rem;animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 10px 28px rgba(9,94,93,.4),0 0 0 0 rgba(14,124,123,.45)}70%{box-shadow:0 10px 28px rgba(9,94,93,.4),0 0 0 14px rgba(14,124,123,0)}100%{box-shadow:0 10px 28px rgba(9,94,93,.4),0 0 0 0 rgba(14,124,123,0)}}
+#chat-launcher .dot{background:#2ecc71;width:10px;height:10px;border-radius:50%}
+#chat-box{position:fixed;right:20px;bottom:20px;z-index:1001;width:min(380px,calc(100vw - 32px));height:min(560px,calc(100dvh - 40px));background:#fff;border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.28);display:none;flex-direction:column;overflow:hidden}
+#chat-box.open{display:flex}
+.chat-head{background:linear-gradient(135deg,var(--teal),var(--teal-dark));color:#fff;padding:1rem 1.1rem;display:flex;align-items:center;gap:.7rem}
+.chat-head .avatar{background:rgba(255,255,255,.2);width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:1.3rem}
+.chat-head h4{font-size:1rem;line-height:1.2}
+.chat-head p{font-size:.78rem;opacity:.9}
+.chat-head .close{margin-left:auto;background:none;border:none;color:#fff;font-size:1.4rem;cursor:pointer;line-height:1}
+#chat-msgs{flex:1;overflow-y:auto;padding:1rem;background:#f4f9f8;display:flex;flex-direction:column;gap:.6rem}
+.msg{max-width:84%;padding:.65rem .85rem;border-radius:16px;font-size:.92rem;white-space:pre-line}
+.msg.bot{background:#fff;border:1px solid #e0edeb;border-bottom-left-radius:4px;align-self:flex-start}
+.msg.user{background:var(--teal);color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+.msg .summary{background:var(--teal-light);border-radius:10px;padding:.6rem .7rem;margin-top:.5rem;font-size:.88rem}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;padding:.6rem 1rem;background:#f4f9f8;border-top:1px solid #e3eeec}
+.chip{background:#fff;border:1.5px solid var(--teal);color:var(--teal-dark);border-radius:999px;padding:.4rem .8rem;font-size:.83rem;font-weight:600;cursor:pointer}
+.chip:hover{background:var(--teal);color:#fff}
+.chat-input{display:flex;gap:.5rem;padding:.7rem;border-top:1px solid #e3eeec;background:#fff}
+.chat-input input{flex:1;border:1.5px solid #d7e6e3;border-radius:999px;padding:.6rem 1rem;font-size:.94rem;outline:none}
+.chat-input input:focus{border-color:var(--teal)}
+.chat-input button{background:var(--teal);color:#fff;border:none;width:44px;height:44px;border-radius:50%;font-size:1.1rem;cursor:pointer}
+.typing{display:flex;gap:4px;padding:.7rem .9rem}
+.typing span{width:7px;height:7px;background:#9fc6c3;border-radius:50%;animation:blink 1.2s infinite}
+.typing span:nth-child(2){animation-delay:.2s}.typing span:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,80%,100%{opacity:.3}40%{opacity:1}}
+@media(max-width:760px){.hero-inner,.info{grid-template-columns:1fr}.nav nav{display:none}.hero h1{font-size:1.9rem}}
+</style>
+</head>
+<body>
+<div class="topbar">📍 Escanilla 361, Independencia, Santiago &nbsp;·&nbsp; 🕙 Lun–Vie 10:00–20:00 · Sáb 10:30–16:00 &nbsp;·&nbsp; 📞 <strong>+56 9 8409 3178</strong></div>
+<header><div class="nav">
+  <div class="logo"><span class="paw">🐾</span><span>Clínica Veterinaria Escanilla<small>Independencia · Santiago</small></span></div>
+  <nav><a href="#servicios">Servicios</a><a href="#nosotros">Nosotros</a><a href="#contacto">Contacto</a></nav>
+  <button class="btn" onclick="openChat('Quiero agendar una hora')">Agendar hora</button>
+</div></header>
+
+<div class="hero"><div class="hero-inner">
+  <div>
+    <h1>Atención veterinaria integral para tu <span>perrito y gatito</span></h1>
+    <p>Consultas generales y de especialidad, desde su gestación hasta edad avanzada, en un grato ambiente familiar. Ahora también puedes consultar y pedir tu hora por chat, las 24 horas.</p>
+    <div class="cta">
+      <button class="btn" onclick="openChat('Quiero agendar una hora')">💬 Agendar por chat</button>
+      <a class="btn teal" href="tel:+56984093178">📞 Llamar a la clínica</a>
+    </div>
+  </div>
+  <div class="hero-card">
+    <h3>🕙 Horario de atención</h3>
+    <ul>
+      <li>Lunes a viernes — 10:00 a 20:00</li>
+      <li>Sábado — 10:30 a 16:00</li>
+      <li>Domingo — Cerrado</li>
+      <li>💬 Chat en línea — <strong>24/7</strong></li>
+    </ul>
+  </div>
+</div></div>
+
+<section id="servicios">
+  <h2>Nuestros servicios</h2>
+  <p class="sub">Área de atención veterinaria — pregunta por cualquiera en el chat y te ayudamos a agendar.</p>
+  <div class="grid" id="service-grid"></div>
+</section>
+
+<section id="nosotros">
+  <h2>Conoce nuestra clínica</h2>
+  <p class="sub">Estamos ubicados en Escanilla 361, comuna de Independencia, Santiago. Atención médico veterinaria integral, de excelencia y de especialidad, preferentemente para perritos y gatitos.</p>
+  <div class="info">
+    <div class="card"><h3>📍 Contacto</h3><ul>
+      <li>Escanilla 361, Independencia, Región Metropolitana</li>
+      <li>📞 +56 9 8409 3178</li>
+      <li>☎️ +56 2 2813 5944</li>
+      <li>✉️ clinicaveterinariaescanilla@gmail.com</li>
+    </ul></div>
+    <div class="card"><h3>🐶🐱 También atendemos</h3><ul>
+      <li>Urgencias y hospitalización</li>
+      <li>Peluquería y petshop</li>
+      <li>Microchip de identificación</li>
+      <li>Trámites para viajes al extranjero</li>
+      <li>Control de plagas (Grupo Valdivia)</li>
+    </ul></div>
+  </div>
+  <div class="demo-note">ℹ️ <strong>Vista previa de demostración</strong> preparada por Lacoste Designs: así se vería el chat de atención 24/7 en el sitio de la clínica. Pruébalo con el botón verde de abajo a la derecha.</div>
+</section>
+
+<footer id="contacto">
+  <strong>Clínica Veterinaria Escanilla</strong> · Escanilla 361, Independencia, Santiago<br>
+  +56 9 8409 3178 · +56 2 2813 5944 · clinicaveterinariaescanilla@gmail.com
+</footer>
+
+<button id="chat-launcher" onclick="openChat()"><span class="dot"></span>💬 Chatea con nosotros</button>
+
+<div id="chat-box" role="dialog" aria-label="Chat Clínica Veterinaria Escanilla">
+  <div class="chat-head">
+    <div class="avatar">🐾</div>
+    <div><h4>Clínica Veterinaria Escanilla</h4><p>● En línea · responde al instante</p></div>
+    <button class="close" onclick="closeChat()" aria-label="Cerrar">×</button>
+  </div>
+  <div id="chat-msgs"></div>
+  <div class="chips" id="chat-chips"></div>
+  <div class="chat-input">
+    <input id="chat-text" type="text" placeholder="Escribe tu pregunta…" autocomplete="off">
+    <button onclick="sendFromInput()" aria-label="Enviar">➤</button>
+  </div>
+</div>
+
+<script>
+const SERVICES=[
+ ["🩺","Consultas generales y de especialidad","Para perros y gatos, desde su gestación hasta edad avanzada."],
+ ["💉","Vacunatorio","Vacunas y desparasitación al día para tu mascota."],
+ ["🏥","Cirugías","Procedimientos quirúrgicos con equipo especializado."],
+ ["🛏️","Hospitalización","Cuidado y monitoreo durante su recuperación."],
+ ["🔬","Exámenes de laboratorio","Análisis clínicos para un diagnóstico preciso."],
+ ["🩻","Imagenología","Radiografías y ecografías."],
+ ["✂️","Peluquería","Baño y corte para que salga como nuevo."],
+ ["📍","Microchip de identificación","Identificación permanente y segura."],
+ ["✈️","Viajes al extranjero","Certificados y trámites para viajar con tu mascota."],
+ ["🛍️","Petshop","Alimentos y accesorios para tu compañero."]
+];
+document.getElementById('service-grid').innerHTML=SERVICES.map(s=>
+ `<div class="card"><div class="icon">${s[0]}</div><h3>${s[1]}</h3><p>${s[2]}</p></div>`).join('');
+
+const box=document.getElementById('chat-box'),msgs=document.getElementById('chat-msgs'),
+chipsEl=document.getElementById('chat-chips'),input=document.getElementById('chat-text'),
+launcher=document.getElementById('chat-launcher');
+let started=false,flow=null,appt={};
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+
+function openChat(first){
+  box.classList.add('open');launcher.style.display='none';
+  if(!started){started=true;
+    bot("¡Hola! 👋 Soy el asistente de la Clínica Veterinaria Escanilla.\nPuedo ayudarte con horarios, servicios y agendar una hora para tu mascota, a cualquier hora del día.");
+    showChips(["📅 Agendar una hora","🕙 Ver horarios","🐾 Servicios","📍 ¿Dónde están?"]);
+  }
+  if(first)setTimeout(()=>userSay(first),started?350:900);
+  input.focus();
+}
+function closeChat(){box.classList.remove('open');launcher.style.display='flex';}
+function addMsg(text,who){
+  const d=document.createElement('div');d.className='msg '+who;d.innerHTML=text;
+  msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d;
+}
+function bot(text){
+  const t=addMsg('<span class="typing"><span></span><span></span><span></span></span>','bot');
+  setTimeout(()=>{t.innerHTML=text;msgs.scrollTop=msgs.scrollHeight;},650);
+}
+function showChips(list){
+  chipsEl.innerHTML='';
+  list.forEach(c=>{const b=document.createElement('button');b.className='chip';b.textContent=c;
+    b.onclick=()=>userSay(c.replace(/^[^\wÁÉÍÓÚáéíóú¿]+/u,'').trim());chipsEl.appendChild(b);});
+}
+function sendFromInput(){const v=input.value.trim();if(!v)return;input.value='';userSay(v);}
+input.addEventListener('keydown',e=>{if(e.key==='Enter')sendFromInput();});
+
+function userSay(text){addMsg(text.replace(/</g,'&lt;'),'user');chipsEl.innerHTML='';setTimeout(()=>respond(text),150);}
+
+function respond(raw){
+  const t=norm(raw);
+  if(flow)return flowStep(raw,t);
+  if(/agendar|hora|cita|reserva|turno/.test(t))return startBooking();
+  if(/horario|abren|cierran|atienden|abierto/.test(t)){
+    bot("Nuestro horario de atención es:\n🕙 Lunes a viernes: 10:00 a 20:00\n🕙 Sábado: 10:30 a 16:00\n🚫 Domingo: cerrado\n\nY este chat atiende 24/7 — si nos escribes fuera de horario, dejamos tu solicitud registrada y la clínica te confirma al abrir.");
+    return showChips(["📅 Agendar una hora","🐾 Servicios"]);
+  }
+  if(/servicio|vacuna|cirugia|peluqueria|examen|microchip|hospital|petshop|esteril/.test(t)){
+    bot("Estos son nuestros servicios 🐾\n• Consultas generales y de especialidad\n• Vacunatorio\n• Cirugías y hospitalización\n• Exámenes de laboratorio e imagenología\n• Peluquería y petshop\n• Microchip y trámites de viaje\n\n¿Quieres agendar una hora para alguno?");
+    return showChips(["📅 Agendar una hora","🕙 Ver horarios"]);
+  }
+  if(/donde|direccion|ubicad|como llego|mapa/.test(t)){
+    bot("Estamos en 📍 Escanilla 361, comuna de Independencia, Santiago.\n📞 +56 9 8409 3178 · ☎️ +56 2 2813 5944");
+    return showChips(["📅 Agendar una hora","🕙 Ver horarios"]);
+  }
+  if(/precio|cuanto|valor|costo|cuesta/.test(t)){
+    bot("Los valores dependen del servicio y del tamaño de tu mascota. Déjame tu solicitud de hora y la clínica te confirma el valor exacto al agendar — sin compromiso. ¿Te agendo?");
+    return showChips(["📅 Agendar una hora","📞 Prefiero llamar"]);
+  }
+  if(/urgencia|emergencia|grave|accidente/.test(t)){
+    bot("🚨 Si es una urgencia, llámanos de inmediato al +56 9 8409 3178. Atendemos urgencias en horario de clínica (lun–vie 10:00–20:00, sáb 10:30–16:00).");
+    return showChips(["📅 Agendar una hora"]);
+  }
+  if(/llamar|telefono|contacto/.test(t)){
+    bot("Puedes llamarnos al 📞 +56 9 8409 3178 o al ☎️ +56 2 2813 5944 en horario de atención. O si prefieres, te agendo por aquí mismo en menos de un minuto. 😊");
+    return showChips(["📅 Agendar una hora"]);
+  }
+  if(/hola|buenas|buenos/.test(t)){
+    bot("¡Hola! 👋 ¿En qué puedo ayudarte? Puedo contarte nuestros horarios y servicios, o agendar una hora para tu mascota.");
+    return showChips(["📅 Agendar una hora","🕙 Ver horarios","🐾 Servicios"]);
+  }
+  if(/gracias/.test(t)){bot("¡De nada! 🐾 Estamos para cuidar a tu mascota. Si necesitas algo más, aquí estoy 24/7.");return showChips(["📅 Agendar una hora"]);}
+  bot("Puedo ayudarte con horarios, servicios y agendamiento de horas. 🐾 ¿Qué necesitas?");
+  showChips(["📅 Agendar una hora","🕙 Ver horarios","🐾 Servicios","📍 ¿Dónde están?"]);
+}
+
+function startBooking(){
+  flow='service';appt={};
+  bot("¡Perfecto! Te agendo en menos de un minuto. 📅\nPrimero: ¿qué servicio necesitas?");
+  showChips(["Consulta general","Vacuna","Peluquería","Cirugía / esterilización","Otro"]);
+}
+function flowStep(raw,t){
+  if(flow==='service'){appt.servicio=raw;flow='pet';
+    bot("Anotado: <b>"+raw.replace(/</g,'&lt;')+"</b> ✅\n¿Cómo se llama tu mascota y es perrito o gatito?");
+    return showChips(["Es perrito 🐶","Es gatito 🐱"]);
+  }
+  if(flow==='pet'){appt.mascota=raw;flow='when';
+    bot("¡Qué lindo! 🐾 ¿Qué día y hora te acomoda? Atendemos lun–vie 10:00–20:00 y sáb 10:30–16:00.");
+    return showChips(["Mañana en la mañana","Mañana en la tarde","El sábado"]);
+  }
+  if(flow==='when'){appt.cuando=raw;flow='name';
+    bot("Perfecto. ¿A nombre de quién dejo la solicitud?");
+  }
+  else if(flow==='name'){appt.nombre=raw;flow='phone';
+    bot("Gracias, "+raw.split(' ')[0].replace(/</g,'&lt;')+". Por último, ¿cuál es tu número de teléfono o WhatsApp para confirmarte la hora?");
+  }
+  else if(flow==='phone'){
+    if(raw.replace(/\D/g,'').length<8){bot("Ese número parece incompleto 🤔 ¿Me lo escribes de nuevo? Ejemplo: +56 9 1234 5678");return;}
+    appt.telefono=raw;flow=null;
+    bot("✅ ¡Solicitud registrada! La clínica te confirmará tu hora por teléfono/WhatsApp en horario de atención."+
+      '<div class="summary">📋 <b>Resumen de tu solicitud</b><br>Servicio: '+appt.servicio.replace(/</g,'&lt;')+
+      '<br>Mascota: '+appt.mascota.replace(/</g,'&lt;')+'<br>Día/hora preferida: '+appt.cuando.replace(/</g,'&lt;')+
+      '<br>Nombre: '+appt.nombre.replace(/</g,'&lt;')+'<br>Teléfono: '+appt.telefono.replace(/</g,'&lt;')+'</div>'+
+      "\nSi es urgente, llámanos al +56 9 8409 3178. ¡Te esperamos en Escanilla 361! 🐾");
+    showChips(["📅 Agendar otra hora","🕙 Ver horarios"]);
+  }
+}
+</script>
+</body>
+</html>
