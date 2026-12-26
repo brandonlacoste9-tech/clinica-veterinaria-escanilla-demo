@@ -81,15 +81,15 @@ footer strong{color:#fff}
 <header><div class="nav">
   <div class="logo"><span class="paw">🐾</span><span>Clínica Veterinaria Escanilla<small>Independencia · Santiago</small></span></div>
   <nav><a href="#servicios">Servicios</a><a href="#nosotros">Nosotros</a><a href="#contacto">Contacto</a></nav>
-  <button class="btn" onclick="openChat('Quiero agendar una hora')">Agendar hora</button>
+  <button class="btn" onclick="openChat('Quiero agendar una hora')">Probar agenda</button>
 </div></header>
 
 <div class="hero"><div class="hero-inner">
   <div>
     <h1>Atención veterinaria integral para tu <span>perrito y gatito</span></h1>
-    <p>Consultas generales y de especialidad, desde su gestación hasta edad avanzada, en un grato ambiente familiar. Ahora también puedes consultar y pedir tu hora por chat, las 24 horas.</p>
+    <p>Consultas generales y de especialidad, desde su gestación hasta edad avanzada, en un grato ambiente familiar. Prueba cómo un asistente de chat 24/7 podría responder consultas y recibir solicitudes de hora.</p>
     <div class="cta">
-      <button class="btn" onclick="openChat('Quiero agendar una hora')">💬 Agendar por chat</button>
+      <button class="btn" onclick="openChat('Quiero agendar una hora')">💬 Probar agenda por chat</button>
       <a class="btn teal" href="tel:+56984093178">📞 Llamar a la clínica</a>
     </div>
   </div>
@@ -106,7 +106,7 @@ footer strong{color:#fff}
 
 <section id="servicios">
   <h2>Nuestros servicios</h2>
-  <p class="sub">Área de atención veterinaria — pregunta por cualquiera en el chat y te ayudamos a agendar.</p>
+  <p class="sub">Área de atención veterinaria — consulta los servicios o prueba una solicitud de hora de demostración.</p>
   <div class="grid" id="service-grid"></div>
 </section>
 
@@ -128,7 +128,7 @@ footer strong{color:#fff}
       <li>Control de plagas (Grupo Valdivia)</li>
     </ul></div>
   </div>
-  <div class="demo-note">ℹ️ <strong>Vista previa de demostración</strong> preparada por Lacoste Designs: así se vería el chat de atención 24/7 en el sitio de la clínica. Pruébalo con el botón verde de abajo a la derecha.</div>
+  <div class="demo-note">ℹ️ <strong>Vista previa de demostración</strong> preparada por Lacoste Designs: así se vería el chat de atención 24/7 en el sitio de la clínica. Pruébalo con el botón verde de abajo a la derecha usando datos ficticios. No se envían mensajes a la clínica ni se realizan reservas reales.</div>
 </section>
 
 <footer id="contacto">
@@ -141,7 +141,7 @@ footer strong{color:#fff}
 <div id="chat-box" role="dialog" aria-label="Chat Clínica Veterinaria Escanilla">
   <div class="chat-head">
     <div class="avatar">🐾</div>
-    <div><h4>Clínica Veterinaria Escanilla</h4><p>● En línea · responde al instante</p></div>
+    <div><h4>Clínica Veterinaria Escanilla</h4><p>● Demostración · sin reservas reales</p></div>
     <button class="close" onclick="closeChat()" aria-label="Cerrar">×</button>
   </div>
   <div id="chat-msgs"></div>
@@ -177,7 +177,7 @@ const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 function openChat(first){
   box.classList.add('open');launcher.style.display='none';
   if(!started){started=true;
-    bot("¡Hola! 👋 Soy el asistente de la Clínica Veterinaria Escanilla.\nPuedo ayudarte con horarios, servicios y agendar una hora para tu mascota, a cualquier hora del día.");
+    bot("¡Hola! 👋 Soy el asistente de la Clínica Veterinaria Escanilla.\nPuedo mostrarte horarios, servicios y cómo funcionaría una solicitud de hora. Esta es una demostración: usa datos ficticios. No se envían solicitudes reales.");
     showChips(["📅 Agendar una hora","🕙 Ver horarios","🐾 Servicios","📍 ¿Dónde están?"]);
   }
   if(first)setTimeout(()=>userSay(first),started?350:900);
@@ -200,74 +200,93 @@ function showChips(list){
 function sendFromInput(){const v=input.value.trim();if(!v)return;input.value='';userSay(v);}
 input.addEventListener('keydown',e=>{if(e.key==='Enter')sendFromInput();});
 
-function userSay(text){addMsg(text.replace(/</g,'&lt;'),'user');chipsEl.innerHTML='';setTimeout(()=>respond(text),150);}
+const escapeHtml=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function userSay(text){addMsg(escapeHtml(text),'user');chipsEl.innerHTML='';setTimeout(()=>respond(text),150);}
 
 function respond(raw){
   const t=norm(raw);
-  if(flow)return flowStep(raw,t);
-  if(/agendar|hora|cita|reserva|turno/.test(t))return startBooking();
-  if(/horario|abren|cierran|atienden|abierto/.test(t)){
-    bot("Nuestro horario de atención es:\n🕙 Lunes a viernes: 10:00 a 20:00\n🕙 Sábado: 10:30 a 16:00\n🚫 Domingo: cerrado\n\nY este chat atiende 24/7 — si nos escribes fuera de horario, dejamos tu solicitud registrada y la clínica te confirma al abrir.");
-    return showChips(["📅 Agendar una hora","🐾 Servicios"]);
+  const urgent=/\b(urgencias?|urgente|emergencias?|grave|accidente|convulsion(?:es)?|sangrado)\b|no respira|dificultad para respirar/.test(t);
+  const hours=/\b(horarios?|abren|cierran|apertura|cierre|atienden|abierto[s]?|cerrado[s]?)\b|horas? de atencion|a que hora (abren|cierran|atienden|abre|cierra)/.test(t);
+  if(urgent){
+    flow=null;appt={};
+    bot("🚨 Si tu mascota necesita atención urgente, llama a la clínica al <a href=\"tel:+56984093178\">+56 9 8409 3178</a> o <a href=\"tel:+56228135944\">+56 2 2813 5944</a>. Su horario es lun–vie 10:00–20:00 y sáb 10:30–16:00. Fuera de ese horario, busca un servicio veterinario de urgencias disponible. Este chat de demostración no gestiona emergencias ni reservas.");
+    return showChips(["🕙 Ver horarios","📞 Contacto"]);
   }
-  if(/servicio|vacuna|cirugia|peluqueria|examen|microchip|hospital|petshop|esteril/.test(t)){
-    bot("Estos son nuestros servicios 🐾\n• Consultas generales y de especialidad\n• Vacunatorio\n• Cirugías y hospitalización\n• Exámenes de laboratorio e imagenología\n• Peluquería y petshop\n• Microchip y trámites de viaje\n\n¿Quieres agendar una hora para alguno?");
-    return showChips(["📅 Agendar una hora","🕙 Ver horarios"]);
+  if(/^(cancelar|salir|reiniciar|cancelar solicitud)$/.test(t)){
+    flow=null;appt={};
+    bot("Solicitud de demostración cancelada. No se ha enviado nada a la clínica.");
+    return showChips(["📅 Agendar una hora","🕙 Ver horarios","🐾 Servicios"]);
+  }
+  if(hours){
+    bot("Horario de atención:\n🕙 Lunes a viernes: 10:00 a 20:00\n🕙 Sábado: 10:30 a 16:00\n🚫 Domingo: cerrado\n\nEste chat es una demostración disponible 24/7. No registra ni envía citas reales.");
+    return showChips(flow?["▶️ Continuar solicitud","Cancelar solicitud"]:["📅 Agendar una hora","🐾 Servicios"]);
+  }
+  if(flow){
+    if(t==="continuar solicitud")return promptFlow();
+    return flowStep(raw,t);
   }
   if(/donde|direccion|ubicad|como llego|mapa/.test(t)){
     bot("Estamos en 📍 Escanilla 361, comuna de Independencia, Santiago.\n📞 +56 9 8409 3178 · ☎️ +56 2 2813 5944");
     return showChips(["📅 Agendar una hora","🕙 Ver horarios"]);
   }
   if(/precio|cuanto|valor|costo|cuesta/.test(t)){
-    bot("Los valores dependen del servicio y del tamaño de tu mascota. Déjame tu solicitud de hora y la clínica te confirma el valor exacto al agendar — sin compromiso. ¿Te agendo?");
+    bot("Los valores dependen del servicio y del tamaño de tu mascota. Para conocer el precio real, llama a la clínica. También puedes probar cómo funcionaría una solicitud de hora en esta demostración.");
     return showChips(["📅 Agendar una hora","📞 Prefiero llamar"]);
   }
-  if(/urgencia|emergencia|grave|accidente/.test(t)){
-    bot("🚨 Si es una urgencia, llámanos de inmediato al +56 9 8409 3178. Atendemos urgencias en horario de clínica (lun–vie 10:00–20:00, sáb 10:30–16:00).");
-    return showChips(["📅 Agendar una hora"]);
-  }
   if(/llamar|telefono|contacto/.test(t)){
-    bot("Puedes llamarnos al 📞 +56 9 8409 3178 o al ☎️ +56 2 2813 5944 en horario de atención. O si prefieres, te agendo por aquí mismo en menos de un minuto. 😊");
-    return showChips(["📅 Agendar una hora"]);
+    bot("Puedes llamar a la clínica al <a href=\"tel:+56984093178\">+56 9 8409 3178</a> o <a href=\"tel:+56228135944\">+56 2 2813 5944</a> en horario de atención. También puedes probar la agenda de demostración sin enviar datos reales.");
+    return showChips(["📅 Agendar una hora","🕙 Ver horarios"]);
+  }
+  if(/\b(agendar|agenda|agendo|reservar|reserva|cita|turno)\b|\b(pedir|solicitar|quiero|necesito|tomar)\b.{0,30}\bhora\b/.test(t))return startBooking();
+  if(/servicio|vacuna|cirugia|peluqueria|examen|microchip|hospital|petshop|esteril/.test(t)){
+    bot("Estos son nuestros servicios 🐾\n• Consultas generales y de especialidad\n• Vacunatorio\n• Cirugías y hospitalización\n• Exámenes de laboratorio e imagenología\n• Peluquería y petshop\n• Microchip y trámites de viaje\n\n¿Quieres probar una solicitud de hora?");
+    return showChips(["📅 Agendar una hora","🕙 Ver horarios"]);
   }
   if(/hola|buenas|buenos/.test(t)){
-    bot("¡Hola! 👋 ¿En qué puedo ayudarte? Puedo contarte nuestros horarios y servicios, o agendar una hora para tu mascota.");
+    bot("¡Hola! 👋 ¿En qué puedo ayudarte? Puedo mostrarte horarios, servicios y una solicitud de hora simulada.");
     return showChips(["📅 Agendar una hora","🕙 Ver horarios","🐾 Servicios"]);
   }
-  if(/gracias/.test(t)){bot("¡De nada! 🐾 Estamos para cuidar a tu mascota. Si necesitas algo más, aquí estoy 24/7.");return showChips(["📅 Agendar una hora"]);}
-  bot("Puedo ayudarte con horarios, servicios y agendamiento de horas. 🐾 ¿Qué necesitas?");
+  if(/gracias/.test(t)){bot("¡De nada! 🐾 Si necesitas algo más, aquí puedes seguir explorando la demostración.");return showChips(["📅 Agendar una hora","🕙 Ver horarios"]);}
+  bot("Puedo ayudarte con horarios, servicios y una solicitud de hora de demostración. 🐾 ¿Qué necesitas?");
   showChips(["📅 Agendar una hora","🕙 Ver horarios","🐾 Servicios","📍 ¿Dónde están?"]);
 }
 
 function startBooking(){
   flow='service';appt={};
-  bot("¡Perfecto! Te agendo en menos de un minuto. 📅\nPrimero: ¿qué servicio necesitas?");
-  showChips(["Consulta general","Vacuna","Peluquería","Cirugía / esterilización","Otro"]);
+  bot("📅 Esta es una demostración. Usa datos ficticios: no se enviará ninguna solicitud ni se reservará una hora.");
+  promptFlow();
+}
+function promptFlow(){
+  if(flow==='service'){
+    bot("Primero: ¿qué servicio te gustaría solicitar?");
+    return showChips(["Consulta general","Vacuna","Peluquería","Cirugía / esterilización","Otro","Cancelar solicitud"]);
+  }
+  if(flow==='pet'){
+    bot("🐾 Selecciona una mascota de ejemplo.");
+    return showChips(["Luna, perrita","Milo, gatito","Cancelar solicitud"]);
+  }
+  if(flow==='when'){
+    bot("¿Qué día y hora te acomodaría? Atendemos lun–vie 10:00–20:00 y sáb 10:30–16:00.");
+    return showChips(["Mañana en la mañana","Mañana en la tarde","El sábado","Cancelar solicitud"]);
+  }
+  if(flow==='sample'){
+    bot("En una integración real, ahora se pedirían los datos de contacto. Para esta demostración, usaremos un nombre y un número ficticios. No escribas tus datos personales.");
+    return showChips(["Usar datos ficticios","Cancelar solicitud"]);
+  }
 }
 function flowStep(raw,t){
-  if(flow==='service'){appt.servicio=raw;flow='pet';
-    bot("Anotado: <b>"+raw.replace(/</g,'&lt;')+"</b> ✅\n¿Cómo se llama tu mascota y es perrito o gatito?");
-    return showChips(["Es perrito 🐶","Es gatito 🐱"]);
-  }
-  if(flow==='pet'){appt.mascota=raw;flow='when';
-    bot("¡Qué lindo! 🐾 ¿Qué día y hora te acomoda? Atendemos lun–vie 10:00–20:00 y sáb 10:30–16:00.");
-    return showChips(["Mañana en la mañana","Mañana en la tarde","El sábado"]);
-  }
-  if(flow==='when'){appt.cuando=raw;flow='name';
-    bot("Perfecto. ¿A nombre de quién dejo la solicitud?");
-  }
-  else if(flow==='name'){appt.nombre=raw;flow='phone';
-    bot("Gracias, "+raw.split(' ')[0].replace(/</g,'&lt;')+". Por último, ¿cuál es tu número de teléfono o WhatsApp para confirmarte la hora?");
-  }
-  else if(flow==='phone'){
-    if(raw.replace(/\D/g,'').length<8){bot("Ese número parece incompleto 🤔 ¿Me lo escribes de nuevo? Ejemplo: +56 9 1234 5678");return;}
-    appt.telefono=raw;flow=null;
-    bot("✅ ¡Solicitud registrada! La clínica te confirmará tu hora por teléfono/WhatsApp en horario de atención."+
-      '<div class="summary">📋 <b>Resumen de tu solicitud</b><br>Servicio: '+appt.servicio.replace(/</g,'&lt;')+
-      '<br>Mascota: '+appt.mascota.replace(/</g,'&lt;')+'<br>Día/hora preferida: '+appt.cuando.replace(/</g,'&lt;')+
-      '<br>Nombre: '+appt.nombre.replace(/</g,'&lt;')+'<br>Teléfono: '+appt.telefono.replace(/</g,'&lt;')+'</div>'+
-      "\nSi es urgente, llámanos al +56 9 8409 3178. ¡Te esperamos en Escanilla 361! 🐾");
-    showChips(["📅 Agendar otra hora","🕙 Ver horarios"]);
+  if(flow==='service'){appt.servicio=raw;flow='pet';return promptFlow();}
+  if(flow==='pet'){appt.mascota=raw;flow='when';return promptFlow();}
+  if(flow==='when'){appt.cuando=raw;flow='sample';return promptFlow();}
+  if(flow==='sample'){
+    if(t!=="usar datos ficticios")return promptFlow();
+    const summary='<div class="summary">📋 <b>Ejemplo de solicitud</b><br>Servicio: '+escapeHtml(appt.servicio)+
+      '<br>Mascota: '+escapeHtml(appt.mascota)+'<br>Día/hora preferida: '+escapeHtml(appt.cuando)+
+      '<br>Nombre: Persona de ejemplo<br>Teléfono: (dato ficticio)</div>';
+    flow=null;appt={};
+    bot("✅ Demostración completada. Este es un ejemplo de solicitud. No se envió a la clínica ni se reservó una hora."+summary+
+      "\nPara solicitar una hora real, llama al <a href=\"tel:+56984093178\">+56 9 8409 3178</a>.");
+    return showChips(["📅 Agendar otra hora","🕙 Ver horarios"]);
   }
 }
 </script>
